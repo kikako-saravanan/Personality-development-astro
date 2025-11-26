@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
+import vue from '@astrojs/vue';
 
 /**
  * Astro Configuration
@@ -18,6 +19,7 @@ export default defineConfig({
   // Add Tailwind for styling
   integrations: [
     react(),
+    vue(), 
     tailwind({
       // Don't apply base styles - we'll use custom ones
       applyBaseStyles: false,

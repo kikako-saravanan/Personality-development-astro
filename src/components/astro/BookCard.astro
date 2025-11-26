@@ -5,17 +5,22 @@
  * Displays a single book with all its details.
  * This is a static Astro component - no JavaScript needed!
  * 
+ * UPDATED: Now includes Vue.js BookRating component!
+ * This demonstrates Astro's multi-framework support.
+ * 
  * Props:
  * - book: Book object with title, author, why, etc.
  */
 
 import type { Book } from '../../data/books';
+import BookRating from '../vue/BookRating.vue';
 
 interface Props {
   book: Book;
 }
 
 const { book } = Astro.props;
+const bookId = `book-${book.id}`;
 ---
 
 <li class="mb-4">
@@ -38,9 +43,21 @@ const { book } = Astro.props;
     </p>
 
     <!-- Sequential logic - why it comes at this point -->
-    <p class="mb-0">
+    <p class="mb-2">
       <strong>Sequential Logic:</strong> {book.sequentialLogic}
     </p>
+
+    <!-- 
+      Vue.js Island! 🎉
+      This is a Vue component inside an Astro component.
+      Demonstrates multi-framework support!
+      client:visible = Lazy loads when book is scrolled into view
+    -->
+    <BookRating 
+      bookId={bookId}
+      bookTitle={book.title}
+      client:visible
+    />
   </div>
 </li>
 
