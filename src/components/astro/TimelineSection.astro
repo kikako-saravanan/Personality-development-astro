@@ -1,0 +1,241 @@
+---
+/**
+ * TimelineSection.astro
+ *
+ * Displays the 12-phase transformation timeline
+ * Shows the progression through all categories with expected changes
+ *
+ * Usage: import TimelineSection from '../components/TimelineSection.astro';
+ */
+
+import { categories } from '../../data/books'; // kept for potential future use
+
+const phases = [
+  {
+    number: 1,
+    name: 'FOUNDATION',
+    months: 'Months 1-5',
+    breakdown: [
+      { range: 'Months 1-2', label: 'Mental Foundation', category: 'A' },
+      { range: 'Months 3-5', label: 'Emotional Intelligence', category: 'B' },
+    ],
+    expectedChanges: [
+      'Improved focus and self-awareness',
+      'Greater emotional stability and reduced reactivity',
+      'Stronger baseline for all learning'
+    ],
+    color: 'purple'
+  },
+  {
+    number: 2,
+    name: 'CONNECTION',
+    months: 'Months 6-8',
+    breakdown: [
+      { range: 'Months 6-8', label: 'Communication & Relationships', category: 'C' },
+    ],
+    expectedChanges: [
+      'Better relationships and social confidence',
+      'Improved influence and communication skills'
+    ],
+    color: 'purple'
+  },
+  {
+    number: 3,
+    name: 'SECURITY',
+    months: 'Months 9-10',
+    breakdown: [
+      { range: 'Months 9-10', label: 'Financial Literacy', category: 'D' },
+    ],
+    expectedChanges: [
+      'Practical financial planning skills',
+      'Foundational investing knowledge and increased money confidence'
+    ],
+    color: 'purple'
+  },
+  {
+    number: 4,
+    name: 'MEANING',
+    months: 'Months 11-12',
+    breakdown: [
+      { range: 'Months 11-12', label: 'Spirituality & Philosophy', category: 'E' },
+    ],
+    expectedChanges: [
+      'Clearer life purpose and deeper spiritual grounding',
+      'A robust philosophical framework for decision-making'
+    ],
+    color: 'purple'
+  },
+  {
+    number: 5,
+    name: 'POWER',
+    months: 'Months 13-14',
+    breakdown: [
+      { range: 'Months 13-14', label: 'Personal Power & Influence', category: 'F' },
+    ],
+    expectedChanges: [
+      'Stronger leadership and strategic thinking',
+      'Greater personal magnetism and presence'
+    ],
+    color: 'purple'
+  },
+  {
+    number: 6,
+    name: 'WELLNESS',
+    months: 'Months 15-16',
+    breakdown: [
+      { range: 'Months 15-16', label: 'Mental Health & Stress Management', category: 'G' },
+    ],
+    expectedChanges: [
+      'Increased stress resilience and sustainable mental health routines',
+      'Reduced risk of burnout'
+    ],
+    color: 'purple'
+  },
+  {
+    number: 7,
+    name: 'OPTIMIZATION',
+    months: 'Months 17-18',
+    breakdown: [
+      { range: 'Months 17-18', label: 'Productivity & Time Management', category: 'H' },
+    ],
+    expectedChanges: [
+      'Peak efficiency and systematic goal achievement',
+      'A highly organized, results-driven lifestyle'
+    ],
+    color: 'indigo'
+  },
+  {
+    number: 8,
+    name: 'VITALITY',
+    months: 'Months 19-20',
+    breakdown: [
+      { range: 'Months 19-20', label: 'Health & Physical Wellness', category: 'I' },
+    ],
+    expectedChanges: [
+      'Optimized physical fitness and sustained energy',
+      'Long-term healthy habits for longevity'
+    ],
+    color: 'indigo'
+  },
+  {
+    number: 9,
+    name: 'CREATION',
+    months: 'Months 21-22',
+    breakdown: [
+      { range: 'Months 21-22', label: 'Business & Entrepreneurship', category: 'J' },
+    ],
+    expectedChanges: [
+      'Practical business skills and value creation',
+      'A strong entrepreneurial mindset'
+    ],
+    color: 'indigo'
+  },
+  {
+    number: 10,
+    name: 'INNOVATION',
+    months: 'Months 23-24',
+    breakdown: [
+      { range: 'Months 23-24', label: 'Creativity & Innovation', category: 'K' },
+    ],
+    expectedChanges: [
+      'Enhanced creative confidence and innovative thinking',
+      'Capacity for artistic or product innovation'
+    ],
+    color: 'indigo'
+  },
+  {
+    number: 11,
+    name: 'MASTERY',
+    months: 'Months 25-26',
+    breakdown: [
+      { range: 'Months 25-26', label: 'Advanced Financial Strategy', category: 'L' },
+    ],
+    expectedChanges: [
+      'Sophisticated investing techniques',
+      'Accelerated wealth-building and financial mastery'
+    ],
+    color: 'indigo'
+  },
+  {
+    number: 12,
+    name: 'REFINEMENT',
+    months: 'Month 27+',
+    breakdown: [
+      { range: 'Month 27+', label: 'Cultural & Literary Enrichment', category: 'M' },
+    ],
+    expectedChanges: [
+      'Deepened cultural sophistication and integrated wisdom',
+      'A truly well-rounded, refined character'
+    ],
+    color: 'indigo'
+  },
+];
+---
+<section class="category-card px-4 py-6">
+  <h2 class="text-3xl font-bold text-purple-700 mb-4 text-center">
+    Chapter 15: The Grand Timeline - Your 365-Day Odyssey (and Beyond!)
+  </h2>
+
+  <p class="text-lg leading-relaxed mb-6 text-center">
+    This transformation is a phased journey, building momentum and integration as you progress.
+    Below is a comprehensive timeline, designed to guide you through each pivotal phase.
+  </p>
+
+  <!-- Visual Timeline Placeholder -->
+  <div class="bg-indigo-50 p-6 rounded-lg shadow-inner mb-8">
+    <h4 class="text-xl font-semibold text-indigo-700 mb-4 text-center">
+      Phoenix Rising: Your Transformation Odyssey
+    </h4>
+
+    <p class="text-sm text-gray-700 mb-4 text-center">
+      Full Transformation Timeline Infographic Placeholder — imagine a multi-column infographic
+      with phase number, name, months, category, and 2–3 key expected changes. Use consistent
+      color coding and an overarching arrow showing continuous flow.
+    </p>
+
+    <img
+      src="https://placehold.co/900x300/a78bfa/ffffff?text=Full+Transformation+Timeline+Infographic"
+      alt="Full Transformation Timeline Infographic"
+      class="mx-auto rounded-lg shadow-md mb-4 max-w-full"
+      width="900"
+      height="300"
+      loading="lazy"
+    />
+  </div>
+
+  <!-- Phase Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {phases.map((phase) => (
+      <article
+        key={phase.number}
+        class={`p-5 rounded-lg shadow hover:shadow-lg transition ${phase.color === 'purple' ? 'bg-purple-50' : 'bg-indigo-50'}`}
+        aria-labelledby={`phase-${phase.number}-title`}
+      >
+        <header>
+          <h3 id={`phase-${phase.number}-title`} class={`text-xl font-bold ${phase.color === 'purple' ? 'text-purple-800' : 'text-indigo-800'} mb-2`}>
+            PHASE {phase.number}: {phase.name}
+          </h3>
+          <p class="text-sm text-gray-700 mb-2">{phase.months}</p>
+        </header>
+
+        <div class="mb-3">
+          {phase.breakdown.map((b, idx) => (
+            <div key={idx} class="text-sm text-gray-600">
+              <span class="font-semibold">{b.range}:</span>
+              <span> {b.label} <span class="text-xs text-gray-500">({`Category ${b.category}`})</span></span>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold text-gray-800 mb-1">Expected Changes:</h4>
+          <ul class="list-disc list-inside text-sm text-gray-700">
+            {phase.expectedChanges.map((change, i) => (
+              <li key={i} class="mb-1">{change}</li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+/**
+ * BookCard Component
+ * 
+ * Displays a single book with all its details.
+ * This is a static Astro component - no JavaScript needed!
+ * 
+ * Props:
+ * - book: Book object with title, author, why, etc.
+ */
+
+import type { Book } from '../../data/books';
+
+interface Props {
+  book: Book;
+}
+
+const { book } = Astro.props;
+---
+
+<li class="mb-4">
+  <!-- Book title and author -->
+  <div class="font-semibold text-gray-800">
+    #{book.id} {book.title} by {book.author}
+    <span class="text-sm text-purple-600 ml-2">({book.week})</span>
+  </div>
+
+  <!-- Book details box -->
+  <div class="book-detail">
+    <!-- Why read this book -->
+    <p class="mb-2">
+      <strong>Why:</strong> {book.why}
+    </p>
+
+    <!-- Core principle -->
+    <p class="mb-2">
+      <strong>Core Principle:</strong> {book.corePrinciple}
+    </p>
+
+    <!-- Sequential logic - why it comes at this point -->
+    <p class="mb-0">
+      <strong>Sequential Logic:</strong> {book.sequentialLogic}
+    </p>
+  </div>
+</li>
+
+<style>
+  /**
+   * Component-specific styles
+   * These supplement the global .book-detail styles
+   */
+</style>

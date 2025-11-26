@@ -1,0 +1,67 @@
+---
+/**
+ * FAQSection Component
+ * 
+ * Common questions about the transformation program
+ * Uses Accordion component for expandable answers
+ */
+
+import Accordion from '../react/Accordion';
+
+const faqs = [
+  {
+    question: "Do I need to read every single book?",
+    answer: "While the full blueprint provides comprehensive transformation, you can adapt it to your needs. Start with categories most relevant to your current challenges. However, the sequential order is designed for maximum impact."
+  },
+  {
+    question: "What if I fall behind schedule?",
+    answer: "Life happens! The timeline is a guide, not a rigid rule. The key is consistency, not perfection. If you miss a day, simply resume where you left off. Focus on completing each book and absorbing its lessons rather than strict timeline adherence."
+  },
+  {
+    question: "Can I read faster than one book per week?",
+    answer: "You can, but don't rush. The power is in implementation, not just reading. Each book needs time to practice and integrate its principles. However, shorter books can be completed faster - adjust based on book length and complexity."
+  },
+  {
+    question: "How much does this program cost?",
+    answer: "The blueprint itself is free! You'll need to purchase or borrow the books. Many are available at libraries, as audiobooks, or affordable ebooks. Budget approximately $500-1000 for all books, or less with library access."
+  },
+  {
+    question: "Can I do this alongside work/school?",
+    answer: "Absolutely! The daily commitment is just 60-70 minutes. Many successful participants read during commutes, lunch breaks, or before bed. The key is consistency, not finding large blocks of time."
+  },
+  {
+    question: "Is this suitable for beginners?",
+    answer: "Yes! The blueprint starts with foundational mindset work (Category A) specifically designed for beginners. Each category builds on the previous one, creating a natural learning progression from basic to advanced."
+  },
+  {
+    question: "What if I've already read some of these books?",
+    answer: "Great! Re-reading with fresh perspective and the sequential context often reveals new insights. You can also skim familiar books faster and spend more time on new material and implementation."
+  },
+  {
+    question: "Do I need a coach or accountability partner?",
+    answer: "While not required, accountability significantly increases success rates. Consider joining or forming a reading group, finding an accountability partner, or sharing progress on social media."
+  }
+];
+---
+
+<section class="category-card">
+  <h2 class="text-3xl font-bold text-purple-700 mb-6 text-center">
+    ❓ Frequently Asked Questions
+  </h2>
+
+  <div class="space-y-4">
+    {faqs.map((faq) => (
+      <Accordion title={faq.question} client:visible>
+        <p class="text-gray-700 leading-relaxed">{faq.answer}</p>
+      </Accordion>
+    ))}
+  </div>
+
+  <div class="mt-8 bg-purple-50 p-6 rounded-lg border-l-4 border-purple-500">
+    <h3 class="text-xl font-semibold text-purple-700 mb-2">Still have questions?</h3>
+    <p class="text-gray-700">
+      Remember: This blueprint is a guide, not a prison. Adapt it to your life, 
+      your pace, and your goals. The journey is yours to customize.
+    </p>
+  </div>
+</section>

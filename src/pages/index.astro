@@ -1,42 +1,96 @@
 ---
 /**
- * Homepage (Index Page) - SIMPLIFIED VERSION FOR TESTING
+ * Homepage (Index Page)
  * 
- * Let's start with a minimal page to ensure routing works,
- * then we'll add components back one by one.
+ * The complete Phoenix Rising transformation blueprint.
+ * 
+ * Architecture:
+ * - Static Astro components for content (fast, SEO-friendly)
+ * - React Islands for interactivity (progress tracker, accordion, TOC)
+ * - All data imported from centralized data files
  */
 
-// Import just the layout for now
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/astro/Header.astro';
+import IntroSection from '../components/astro/IntroSection.astro';
+import StatsSection from '../components/astro/StatsSection.astro';
+import CategorySection from '../components/astro/CategorySection.astro';
+import TimelineSection from '../components/astro/TimelineSection.astro';
+import DailyRitualSection from '../components/astro/DailyRitualSection.astro';
+import FAQSection from '../components/astro/FAQSection.astro';
+import CallToActionSection from '../components/astro/CallToActionSection.astro';
+
+// React Islands (Interactive Components)
+import ProgressTracker from '../components/react/ProgressTracker';
+import TableOfContents from '../components/react/TableOfContents';
+
+// Import data
+import { categories, getTotalBooks } from '../data/books';
+
+const totalBooks = getTotalBooks();
+
+// Generate TOC items for navigation
+const tocItems = [
+  { id: 'intro', label: 'Introduction' },
+  { id: 'stats', label: 'Statistics' },
+  ...categories.map(cat => ({
+    id: `category-${cat.id}`,
+    label: cat.name,
+    category: cat.letter
+  })),
+  { id: 'timeline', label: 'Timeline' },
+  { id: 'ritual', label: 'Daily Ritual' },
+  { id: 'faq', label: 'FAQ' }
+];
 ---
 
 <BaseLayout 
   title="Phoenix Rising: 365-Day Life Transformation Blueprint"
-  description="A comprehensive reading plan for complete personal transformation"
+  description="A comprehensive reading plan with 72+ books across 12 categories for complete personal transformation. From mindset to mastery."
 >
   <main>
-    <!-- Simple test content -->
-    <div class="text-center p-8 bg-gradient-to-r from-purple-700 to-indigo-800 text-white rounded-xl shadow-lg mb-8">
-      <h1 class="text-5xl font-extrabold mb-4">
-        🔥 Phoenix Rising
-      </h1>
-      <p class="text-xl">
-        If you can see this, Astro is working! ✅
-      </p>
+    <!-- Table of Contents - Sticky Navigation (React Island) -->
+    <TableOfContents items={tocItems} client:load />
+
+    <!-- Header -->
+    <Header />
+
+    <!-- Progress Tracker (React Island) -->
+    <ProgressTracker totalBooks={totalBooks} client:load />
+
+    <!-- Introduction Section -->
+    <div id="intro">
+      <IntroSection />
     </div>
 
-    <div class="bg-white rounded-xl p-8 shadow-lg">
-      <h2 class="text-2xl font-bold text-purple-700 mb-4">
-        Welcome to Your Transformation Blueprint
-      </h2>
-      <p class="text-lg text-gray-600 mb-4">
-        This is a working Astro + React Islands application!
-      </p>
-      <div class="bg-green-100 border-l-4 border-green-500 p-4 rounded">
-        <p class="font-semibold text-green-800">✅ Astro routing is working</p>
-        <p class="font-semibold text-green-800">✅ Tailwind CSS is working</p>
-        <p class="font-semibold text-green-800">✅ Layout system is working</p>
-      </div>
+    <!-- Stats Section -->
+    <div id="stats">
+      <StatsSection />
     </div>
+
+    <!-- All Category Sections -->
+    {categories.map((category) => (
+      <div id={`category-${category.id}`}>
+        <CategorySection category={category} />
+      </div>
+    ))}
+
+    <!-- Timeline Section -->
+    <div id="timeline">
+      <TimelineSection />
+    </div>
+
+    <!-- Daily Ritual Section -->
+    <div id="ritual">
+      <DailyRitualSection />
+    </div>
+
+    <!-- FAQ Section -->
+    <div id="faq">
+      <FAQSection />
+    </div>
+
+    <!-- Call to Action -->
+    <CallToActionSection />
   </main>
 </BaseLayout>

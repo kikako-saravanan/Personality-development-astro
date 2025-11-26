@@ -1,0 +1,125 @@
+---
+/**
+ * CategorySection Component
+ * 
+ * Displays a complete category section including:
+ * - Category header with timeline
+ * - Why this category exists
+ * - Why it's sequenced at this point
+ * - All books in the category
+ * 
+ * This is mostly static (Astro), but imports React islands for interactivity.
+ * 
+ * Props:
+ * - category: Category object with all data
+ */
+
+import type { Category } from '../../data/books';
+import BookCard from './BookCard.astro';
+import Accordion from '../react/Accordion';
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+---
+
+<section class="category-card">
+  <!-- Category Header -->
+  <h2 class="text-3xl font-bold text-purple-700 mb-4">
+    CATEGORY {category.letter}: {category.name}
+  </h2>
+
+  <!-- Timeline and book count -->
+  <p class="text-lg text-gray-600 mb-2">
+    TIMELINE: {category.timeline} ({category.duration})
+  </p>
+  <p class="text-lg text-gray-600 mb-4">
+    BOOKS: {category.bookCount}
+  </p>
+
+  <!-- Why This Category Exists -->
+  <div class="why-section">
+    <h3 class="text-2xl font-semibold mb-4">
+      Why This Category Exists
+    </h3>
+    <p class="text-lg leading-relaxed mb-4">
+      {category.description}
+    </p>
+    <p class="text-lg leading-relaxed">
+      {category.whyExists}
+    </p>
+  </div>
+
+  <!-- Why This Sequence - Using Accordion (React Island!) -->
+  <Accordion 
+    title="The Sequential Logic: Why This Comes Here" 
+    defaultOpen={false}
+    client:load
+  >
+    <div class="space-y-3">
+      {category.whySequence.map((reason) => (
+        <div class="flex items-start">
+          <span class="text-purple-600 mr-3 text-xl">•</span>
+          <p class="text-gray-700 leading-relaxed">{reason}</p>
+        </div>
+      ))}
+    </div>
+  </Accordion>
+
+  <!-- Book Breakdown Section -->
+  <div class="mt-8">
+    <h3 class="text-2xl font-bold text-indigo-700 mb-4">
+      Detailed Book Breakdown
+    </h3>
+
+    <!-- Visual representation placeholder -->
+    <div class="bg-indigo-50 p-6 rounded-lg shadow-inner mb-8">
+      <h4 class="text-xl font-semibold text-indigo-700 mb-4">
+        Visual Representation: {category.name} Book Journey
+      </h4>
+      <img 
+        src={`https://placehold.co/600x200/a78bfa/ffffff?text=${encodeURIComponent(category.name + ' Flow')}`}
+        alt={`${category.name} Flow Diagram`}
+        class="mx-auto rounded-lg shadow-md mb-4"
+        width="600"
+        height="200"
+        loading="lazy"
+      />
+      <p class="text-sm text-gray-600">
+        <i>Timeline showing progression through {category.timeline}</i>
+      </p>
+    </div>
+
+    <!-- Book List -->
+    <ul class="book-list">
+      {category.books.map((book) => (
+        <BookCard book={book} />
+      ))}
+    </ul>
+  </div>
+
+  <!-- Recommended Additions (if any) -->
+  {category.recommendedBooks && category.recommendedBooks.length > 0 && (
+    <div class="bg-purple-50 p-4 rounded-lg mt-6">
+      <h4 class="text-xl font-semibold text-purple-700 mb-2">
+        Recommended Additions:
+      </h4>
+      <ul class="list-disc pl-6 text-gray-700">
+        {category.recommendedBooks.map((book) => (
+          <li>{book}</li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+
+<style>
+  /**
+   * Component-specific styles
+   * 
+   * Note: We're using Tailwind mostly, but you can add
+   * custom CSS here if needed for this component only
+   */
+</style>
