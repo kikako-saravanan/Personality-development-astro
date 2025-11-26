@@ -8,7 +8,6 @@
  * Usage: import TimelineSection from '../components/TimelineSection.astro';
  */
 
-import { categories } from '../../data/books'; // kept for potential future use
 
 const phases = [
   {
@@ -207,7 +206,6 @@ const phases = [
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
     {phases.map((phase) => (
       <article
-        key={phase.number}
         class={`p-5 rounded-lg shadow hover:shadow-lg transition ${phase.color === 'purple' ? 'bg-purple-50' : 'bg-indigo-50'}`}
         aria-labelledby={`phase-${phase.number}-title`}
       >
@@ -219,8 +217,8 @@ const phases = [
         </header>
 
         <div class="mb-3">
-          {phase.breakdown.map((b, idx) => (
-            <div key={idx} class="text-sm text-gray-600">
+          {phase.breakdown.map((b) => (
+            <div class="text-sm text-gray-600">
               <span class="font-semibold">{b.range}:</span>
               <span> {b.label} <span class="text-xs text-gray-500">({`Category ${b.category}`})</span></span>
             </div>
@@ -230,8 +228,8 @@ const phases = [
         <div>
           <h4 class="text-sm font-semibold text-gray-800 mb-1">Expected Changes:</h4>
           <ul class="list-disc list-inside text-sm text-gray-700">
-            {phase.expectedChanges.map((change, i) => (
-              <li key={i} class="mb-1">{change}</li>
+            {phase.expectedChanges.map((change) => (
+              <li class="mb-1">{change}</li>
             ))}
           </ul>
         </div>

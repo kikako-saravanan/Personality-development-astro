@@ -18,7 +18,7 @@ interface ProgressTrackerProps {
   totalDays?: number;
 }
 
-export default function ProgressTracker({ totalBooks, totalDays = 365 }: ProgressTrackerProps) {
+export default function ProgressTracker({ totalBooks }: ProgressTrackerProps) {
   const [completedBooks, setCompletedBooks] = useState(0);
   const [startDate, setStartDate] = useState<string | null>(null);
   const [daysIntoJourney, setDaysIntoJourney] = useState(0);
