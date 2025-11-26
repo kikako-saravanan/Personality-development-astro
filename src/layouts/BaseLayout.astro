@@ -3,6 +3,7 @@
  * Base Layout Component
  * 
  * This is an Astro layout - it wraps around page content.
+ * Now includes extraordinary animated background!
  * 
  * Key Astro concepts here:
  * - The --- fence separates component logic (top) from template (bottom)
@@ -23,6 +24,9 @@ const {
 
 // Import global styles (Astro will handle this)
 import '../styles/global.css';
+
+// Import BackgroundParticles for extraordinary effect
+import BackgroundParticles from '../components/react/Backgroundparticles';
 ---
 
 <!DOCTYPE html>
@@ -49,10 +53,16 @@ import '../styles/global.css';
   
   <body>
     <!-- 
+      EXTRAORDINARY BACKGROUND PARTICLES
+      Loads immediately for best visual effect
+    -->
+    <BackgroundParticles client:load />
+
+    <!-- 
       Container with max width and padding
       This wraps all page content
     -->
-    <div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="container mx-auto px-4 py-8 max-w-4xl relative z-10">
       <!-- 
         <slot /> is where page content gets inserted
         Think of it like {children} in React
@@ -61,7 +71,7 @@ import '../styles/global.css';
     </div>
 
     <!-- Footer -->
-    <footer class="text-center text-gray-500 text-sm mt-12 pb-8">
+    <footer class="text-center text-gray-600 text-sm mt-12 pb-8 relative z-10">
       <p>&copy; 2024 Phoenix Rising Blueprint. All rights reserved.</p>
     </footer>
   </body>
