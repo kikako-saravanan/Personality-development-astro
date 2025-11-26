@@ -1,0 +1,58 @@
+{
+  /**
+   * TypeScript Configuration
+   * 
+   * Even if you write JavaScript, this helps your editor give you
+   * better autocomplete and error checking.
+   */
+  "compilerOptions": {
+    // Target modern JavaScript
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    // Module resolution
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    // Strict type checking
+    "strict": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    // JSX for React
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    // Astro specific
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    // Path aliases (useful later)
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ],
+      "@components/*": [
+        "src/components/*"
+      ],
+      "@layouts/*": [
+        "src/layouts/*"
+      ],
+      "@data/*": [
+        "src/data/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

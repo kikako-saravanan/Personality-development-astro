@@ -1,0 +1,68 @@
+---
+/**
+ * Base Layout Component
+ * 
+ * This is an Astro layout - it wraps around page content.
+ * 
+ * Key Astro concepts here:
+ * - The --- fence separates component logic (top) from template (bottom)
+ * - Props are typed with TypeScript interface
+ * - <slot /> is where child content gets inserted
+ * - Astro components are .astro files (HTML-like syntax)
+ */
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = 'Phoenix Rising: Life Transformation Blueprint',
+  description = 'A comprehensive 365-day reading plan for complete life transformation'
+} = Astro.props;
+
+// Import global styles (Astro will handle this)
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    
+    <!-- Title for browser tab and SEO -->
+    <title>{title}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link 
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" 
+      rel="stylesheet" 
+    />
+  </head>
+  
+  <body>
+    <!-- 
+      Container with max width and padding
+      This wraps all page content
+    -->
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+      <!-- 
+        <slot /> is where page content gets inserted
+        Think of it like {children} in React
+      -->
+      <slot />
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-gray-500 text-sm mt-12 pb-8">
+      <p>&copy; 2024 Phoenix Rising Blueprint. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

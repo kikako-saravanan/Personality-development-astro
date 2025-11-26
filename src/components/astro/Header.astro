@@ -1,0 +1,52 @@
+---
+/**
+ * Header Component
+ * 
+ * This is a pure Astro component (no React needed).
+ * It's completely static - no interactivity required.
+ * 
+ * Astro components:
+ * - Render to HTML at build time
+ * - Ship ZERO JavaScript to the browser
+ * - Perfect for non-interactive content
+ */
+---
+
+<header class="text-center mb-12 p-6 bg-gradient-to-r from-purple-700 to-indigo-800 text-white rounded-xl shadow-lg">
+  <!-- Main title with gradient text -->
+  <h1 class="text-5xl font-extrabold mb-4 tracking-tight">
+    <span class="block text-purple-200">PHOENIX RISING:</span>
+    <span class="block text-indigo-200 text-3xl mt-2">
+      The Complete 365-Day Life Transformation Blueprint
+    </span>
+  </h1>
+
+  <!-- Subtitle -->
+  <p class="text-xl italic text-indigo-100">
+    Unleash Your Full Potential, One Insightful Read at a Time
+  </p>
+
+  <!-- Hero image placeholder -->
+  <img 
+    src="https://placehold.co/300x200/6d28d9/ffffff?text=Phoenix+Rising" 
+    alt="Stylized phoenix rising from ashes" 
+    class="mx-auto mt-6 rounded-lg shadow-md"
+    width="300"
+    height="200"
+    loading="eager"
+  />
+
+  <!-- Tagline -->
+  <p class="text-sm mt-4 text-indigo-100">
+    <i>A Journey from the Inside Out</i>
+  </p>
+</header>
+
+<style>
+  /**
+   * You can add component-specific styles here
+   * These styles are scoped to this component only
+   * 
+   * But we're using Tailwind, so we don't need much!
+   */
+</style>

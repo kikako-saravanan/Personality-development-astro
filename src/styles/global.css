@@ -1,0 +1,93 @@
+/**
+ * Global Styles
+ * 
+ * This file contains:
+ * 1. Tailwind base styles
+ * 2. Custom CSS from your original design
+ * 
+ * Note: Google Fonts will be loaded in the layout head tag
+ */
+
+/* Import Tailwind's base utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  body {
+    @apply font-sans antialiased;
+    background-color: #f8fafc; /* Light Slate 50 */
+    color: #334155; /* Slate 700 */
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  /* Section headings with blue background */
+  .section-heading {
+    @apply bg-sky-100 px-6 py-3 rounded-lg mb-6 font-semibold text-cyan-800 text-center;
+  }
+
+  /* White cards for each category */
+  .category-card {
+    @apply bg-white rounded-xl p-8 shadow-lg mb-10;
+  }
+
+  /* Book list styling with emoji bullets */
+  .book-list {
+    @apply space-y-2;
+  }
+
+  .book-list li {
+    @apply mb-2 pl-6 relative;
+  }
+
+  .book-list li::before {
+    content: '📚'; /* Book emoji as bullet */
+    @apply absolute left-0 text-violet-700;
+  }
+
+  /* Book detail boxes */
+  .book-detail {
+    @apply bg-gray-100 border-l-4 border-violet-700 p-4 rounded-lg mt-3 mb-5;
+  }
+
+  .book-detail strong {
+    @apply text-violet-900 font-bold;
+  }
+
+  /* "Why" section boxes */
+  .why-section {
+    @apply bg-sky-50 rounded-xl p-6 mb-8 border border-sky-200;
+  }
+
+  .why-section h3 {
+    @apply text-sky-800 mb-4;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar (optional) */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-purple-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-purple-600;
+  }
+}

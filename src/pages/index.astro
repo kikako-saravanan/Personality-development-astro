@@ -1,0 +1,42 @@
+---
+/**
+ * Homepage (Index Page) - SIMPLIFIED VERSION FOR TESTING
+ * 
+ * Let's start with a minimal page to ensure routing works,
+ * then we'll add components back one by one.
+ */
+
+// Import just the layout for now
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Phoenix Rising: 365-Day Life Transformation Blueprint"
+  description="A comprehensive reading plan for complete personal transformation"
+>
+  <main>
+    <!-- Simple test content -->
+    <div class="text-center p-8 bg-gradient-to-r from-purple-700 to-indigo-800 text-white rounded-xl shadow-lg mb-8">
+      <h1 class="text-5xl font-extrabold mb-4">
+        🔥 Phoenix Rising
+      </h1>
+      <p class="text-xl">
+        If you can see this, Astro is working! ✅
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl p-8 shadow-lg">
+      <h2 class="text-2xl font-bold text-purple-700 mb-4">
+        Welcome to Your Transformation Blueprint
+      </h2>
+      <p class="text-lg text-gray-600 mb-4">
+        This is a working Astro + React Islands application!
+      </p>
+      <div class="bg-green-100 border-l-4 border-green-500 p-4 rounded">
+        <p class="font-semibold text-green-800">✅ Astro routing is working</p>
+        <p class="font-semibold text-green-800">✅ Tailwind CSS is working</p>
+        <p class="font-semibold text-green-800">✅ Layout system is working</p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
