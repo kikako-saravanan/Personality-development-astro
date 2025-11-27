@@ -72,6 +72,15 @@ export const categoryA: Category = {
             sequentialLogic: "Now that you're committed to growth and practice, you need clear thinking."
         },
         {
+            id: 73,
+            title: "Don't Believe Everything You Think",
+            author: 'Joseph Nguyen',
+            week: 'Week 3',
+            why: 'Challenges automatic belief in thoughts and mental narratives.',
+            corePrinciple: 'Thoughts are not facts; awareness of this creates freedom.',
+            sequentialLogic: 'After learning clear thinking, question the thoughts themselves.'
+        },
+        {
             id: 2,
             title: 'Dopamine Detox',
             author: 'Thibaut Meurisse',
@@ -88,6 +97,15 @@ export const categoryA: Category = {
             why: 'Understanding System 1 (automatic) vs System 2 (deliberate) thinking.',
             corePrinciple: 'Awareness of cognitive biases improves decision-making.',
             sequentialLogic: 'After detox, you can handle complex cognitive science.'
+        },
+        {
+            id: 74,
+            title: 'Clear Thinking',
+            author: 'Shane Parrish',
+            week: 'Week 6',
+            why: 'Mental models and frameworks for better decision-making.',
+            corePrinciple: 'Good decisions come from clear thinking and removing mental obstacles.',
+            sequentialLogic: 'Complements Kahneman with practical decision frameworks.'
         },
         {
             id: 19,
@@ -156,10 +174,19 @@ export const categoryB: Category = {
     ],
     books: [
         {
+            id: 75,
+            title: 'Emotional Intelligence',
+            author: 'Daniel Goleman',
+            week: 'Week 9',
+            why: 'Foundational text on EQ - the ability to recognize and manage emotions.',
+            corePrinciple: 'EQ matters more than IQ for life success.',
+            sequentialLogic: 'After mental foundation, start with THE definitive EQ framework.'
+        },
+        {
             id: 47,
             title: 'Master Your Emotions',
             author: 'Thibaut Meurisse',
-            week: 'Week 9',
+            week: 'Week 10',
             why: 'Practical emotional regulation toolkit.',
             corePrinciple: 'You can observe and direct emotions rather than be controlled by them.',
             sequentialLogic: 'After mental foundation, you need emotional foundation.'
@@ -172,6 +199,15 @@ export const categoryB: Category = {
             why: 'Identifies and eliminates self-sabotage patterns.',
             corePrinciple: 'You are your own biggest obstacle.',
             sequentialLogic: 'After learning emotional control, identify where you undermine yourself.'
+        },
+        {
+            id: 76,
+            title: 'Stop Lying to Yourself',
+            author: 'Simon Gilham',
+            week: 'Week 11',
+            why: 'Identifies self-deception patterns that block growth.',
+            corePrinciple: 'Self-honesty is the foundation of authentic change.',
+            sequentialLogic: 'After identifying self-sabotage, address self-deception at its root.'
         },
         {
             id: 58,
@@ -192,6 +228,15 @@ export const categoryB: Category = {
             sequentialLogic: 'Self-esteem work may surface trauma that needs addressing.'
         },
         {
+            id: 77,
+            title: 'Games People Play',
+            author: 'Eric Berne M.D.',
+            week: 'Week 13',
+            why: 'Transactional analysis reveals unconscious psychological games in relationships.',
+            corePrinciple: 'Most conflicts are repetitive psychological games, not real issues.',
+            sequentialLogic: 'After trauma awareness, understand relational patterns and dynamics.'
+        },
+        {
             id: 54,
             title: 'Radical Acceptance',
             author: 'Tara Brach',
@@ -208,6 +253,15 @@ export const categoryB: Category = {
             why: 'Neuroplasticity-based anxiety management.',
             corePrinciple: 'Anxiety is changeable brain patterns, not permanent personality.',
             sequentialLogic: "Acceptance alone isn't enough; you need rewiring techniques."
+        },
+        {
+            id: 78,
+            title: 'The Four Agreements',
+            author: 'Don Miguel Ruiz',
+            week: 'Week 16',
+            why: 'Four simple principles for personal freedom and emotional peace.',
+            corePrinciple: 'Be impeccable with your word, don\'t take things personally, don\'t make assumptions, always do your best.',
+            sequentialLogic: 'After anxiety rewiring, adopt simple agreements for lasting freedom.'
         },
         {
             id: 55,
@@ -235,6 +289,15 @@ export const categoryB: Category = {
             why: 'Self-love and self-acceptance practices.',
             corePrinciple: 'Relationship with self determines all other relationships.',
             sequentialLogic: 'After inner work, develop positive self-relationship.'
+        },
+        {
+            id: 79,
+            title: 'Lighter',
+            author: 'Yung Pueblo',
+            week: 'Week 18',
+            why: 'Modern poetry and wisdom on healing, self-love, and letting go.',
+            corePrinciple: 'Release emotional burdens to become lighter and freer.',
+            sequentialLogic: 'Complements mirror work with contemporary healing perspective.'
         },
         {
             id: 51,
@@ -588,6 +651,15 @@ export const categoryD: Category = {
             sequentialLogic: 'Apply global principles to your local context.'
         },
         {
+            id: 80,
+            title: 'How to Avoid Loss and Earn Consistency in the Stock Market',
+            author: 'Prasenjit Paul',
+            week: 'Week 38',
+            why: 'Indian stock market strategies focused on risk management and consistency.',
+            corePrinciple: 'Consistent returns through disciplined risk management.',
+            sequentialLogic: 'After understanding Indian financial system, dive into equity market specifics.'
+        },
+        {
             id: 71,
             title: 'Think and Grow Rich',
             author: 'Napoleon Hill',
@@ -694,6 +766,15 @@ export const categoryF: Category = {
             why: 'Personal power and life mastery system.',
             corePrinciple: 'You have the power to change any area of your life instantly.',
             sequentialLogic: 'After spiritual grounding, unleash personal power.'
+        },
+        {
+            id: 81,
+            title: 'Hidden Potential',
+            author: 'Adam Grant',
+            week: 'Week 50',
+            why: 'Science-backed strategies for unlocking abilities you didn\'t know you had.',
+            corePrinciple: 'Potential is not fixed; systems and environments unlock hidden capacities.',
+            sequentialLogic: 'After awakening personal power, learn systematic potential development.'
         },
         {
             id: 72,
@@ -1129,6 +1210,15 @@ export const categoryM: Category = {
             why: 'Poetic wisdom on life’s universal themes.',
             corePrinciple: 'Reflects on love, work, joy, sorrow, and more.',
             sequentialLogic: 'Provides contemplative integration of all life lessons.'
+        },
+        {
+            id: 82,
+            title: 'You Can Win',
+            author: 'Shiv Khera',
+            week: 'Week 81+',
+            why: 'Indian perspective on attitude, motivation, and winning mindset.',
+            corePrinciple: 'Winners don\'t do different things; they do things differently.',
+            sequentialLogic: 'Ongoing enrichment with culturally relevant success philosophy.'
         }
     ]
 
